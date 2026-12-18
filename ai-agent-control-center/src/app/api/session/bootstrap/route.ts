@@ -21,7 +21,10 @@ export async function POST(request: NextRequest) {
     host: request.headers.get("host"),
   });
 
-  if (origin && origin !== request.nextUrl.origin) {
+  if (
+    origin &&
+    new URL(origin).host !== request.headers.get("host")
+  ) {
     return jsonNoStore(
       { error: "ORIGIN_NOT_ALLOWED" },
       403,
