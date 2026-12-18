@@ -14,6 +14,12 @@ export async function POST(request: NextRequest) {
   // Controllo base contro richieste cross-origin.
   // I controlli CSRF e anti-abuse completi arriveranno nella Fase 1C.
   const origin = request.headers.get("origin");
+  
+  console.error("BOOTSTRAP ORIGIN CHECK:", {
+    origin,
+    requestOrigin: request.nextUrl.origin,
+    host: request.headers.get("host"),
+  });
 
   if (origin && origin !== request.nextUrl.origin) {
     return jsonNoStore(
