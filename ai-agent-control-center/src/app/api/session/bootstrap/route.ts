@@ -14,12 +14,6 @@ export async function POST(request: NextRequest) {
   // Controllo base contro richieste cross-origin.
   // I controlli CSRF e anti-abuse completi arriveranno nella Fase 1C.
   const origin = request.headers.get("origin");
-  
-  console.error("BOOTSTRAP ORIGIN CHECK:", {
-    origin,
-    requestOrigin: request.nextUrl.origin,
-    host: request.headers.get("host"),
-  });
 
   if (
     origin &&
@@ -42,8 +36,6 @@ export async function POST(request: NextRequest) {
   if (!user) {
     const { data, error } = await supabase.auth.signInAnonymously();
 
-    console.error("BOOTSTRAP AUTH:", error?.message);
-
     if (error || !data.user) {
       return jsonNoStore(
         { error: "ANONYMOUS_SESSION_FAILED" },
@@ -57,8 +49,6 @@ export async function POST(request: NextRequest) {
   const { data: project, error: workspaceError } = await supabase
     .rpc("bootstrap_workspace")
     .single();
-
-  console.error("BOOTSTRAP WORKSPACE:", workspaceError?.message);
 
   if (workspaceError || !project) {
     return jsonNoStore(
