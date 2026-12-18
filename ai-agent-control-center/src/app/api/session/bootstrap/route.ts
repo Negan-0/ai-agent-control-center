@@ -33,6 +33,8 @@ export async function POST(request: NextRequest) {
   if (!user) {
     const { data, error } = await supabase.auth.signInAnonymously();
 
+    console.error("BOOTSTRAP AUTH:", error?.message);
+
     if (error || !data.user) {
       return jsonNoStore(
         { error: "ANONYMOUS_SESSION_FAILED" },
