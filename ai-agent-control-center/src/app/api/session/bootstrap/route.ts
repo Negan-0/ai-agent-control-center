@@ -49,6 +49,8 @@ export async function POST(request: NextRequest) {
     .rpc("bootstrap_workspace")
     .single();
 
+  console.error("BOOTSTRAP WORKSPACE:", workspaceError?.message);
+
   if (workspaceError || !project) {
     return jsonNoStore(
       { error: "WORKSPACE_BOOTSTRAP_FAILED" },
